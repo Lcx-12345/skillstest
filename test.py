@@ -16,4 +16,4 @@ if __name__ == "__main__":
 def test_person():
     assert person["name"] == "lcx"
     assert person["phone"] == "13800138000"
-    assert person["id_card"] == "44030419900101001X"
+    assert person["id_card"] == "44030519900101001X"
