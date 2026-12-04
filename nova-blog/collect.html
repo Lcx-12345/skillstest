@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070f" />
+  <title>个人收藏 · NOVA BLOG</title>
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/effects.css" />
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        document.documentElement.setAttribute('data-theme', s.theme || 'dark');
+        document.documentElement.setAttribute('data-fs', s.fontSize || 'normal');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <main class="container-nova" style="padding-bottom:60px">
+      <div class="page-hero reveal">
+        <div class="ph-title">个人<span class="grad-text">收藏</span></div>
+        <div class="ph-sub">COLLECT · 你收藏的文章保存在本地浏览器，支持批量取消收藏与筛选查找</div>
+      </div>
+
+      <!-- 批量操作工具条 -->
+      <div class="batch-bar reveal" id="collect-bar" style="display:none">
+        <span id="collect-info"></span>
+        <button class="btn btn-sm btn-primary" id="batch-mode">🗂 进入批量模式</button>
+        <button class="btn btn-sm btn-danger" id="batch-remove" style="display:none">🗑 批量取消收藏</button>
+        <button class="btn btn-sm btn-ghost" id="batch-cancel" style="display:none">取消批量</button>
+      </div>
+
+      <!-- 收藏筛选搜索 -->
+      <div class="glass reveal" style="position:relative;padding:14px 18px;margin-top:18px">
+        <input class="input-nova" id="fav-search" placeholder="🔍 筛选查找收藏内容（标题 / 标签 / 作者）" />
+      </div>
+
+      <!-- 收藏卡片列表 -->
+      <div id="fav-list" style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px"></div>
+      <div id="fav-empty"></div>
+    </main>
+  </div>
+
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/collect.js"></script>
+</body>
+</html>

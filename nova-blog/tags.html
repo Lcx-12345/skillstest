@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070f" />
+  <title>标签分类 · NOVA BLOG</title>
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/effects.css" />
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        document.documentElement.setAttribute('data-theme', s.theme || 'dark');
+        document.documentElement.setAttribute('data-fs', s.fontSize || 'normal');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <main class="container-nova" style="padding-bottom:60px">
+      <!-- 页面标题头 -->
+      <div class="page-hero reveal">
+        <div class="ph-title">标签<span class="grad-text">分类</span></div>
+        <div class="ph-sub">TAGS · 标签热度随文章数量动态分级，支持多标签批量归类查看</div>
+      </div>
+
+      <!-- 标签热度总览 -->
+      <div class="glass glass-lux reveal" style="position:relative;padding:22px 24px">
+        <div class="section-title" style="margin-bottom:16px">标签云 <span class="en">TAG CLOUD</span></div>
+        <div class="tag-cloud" id="tag-cloud"></div>
+        <div class="batch-bar" id="batch-bar" style="display:none;margin-top:16px">
+          <span id="batch-info"></span>
+          <button class="btn btn-sm btn-danger" id="batch-clear">✕ 清除全部选择</button>
+        </div>
+      </div>
+
+      <!-- 选中标签聚合的文章列表 -->
+      <div style="margin-top:24px">
+        <div class="section-title reveal" style="margin-bottom:16px">系列文章 <span class="en">SERIES</span></div>
+        <div id="tag-articles" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px"></div>
+        <div id="tag-empty"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/tags.js"></script>
+</body>
+</html>

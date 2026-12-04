@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070f" />
+  <title>关于本站 · NOVA BLOG</title>
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/effects.css" />
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        document.documentElement.setAttribute('data-theme', s.theme || 'dark');
+        document.documentElement.setAttribute('data-fs', s.fontSize || 'normal');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <main class="container-nova" style="padding-bottom:60px">
+      <!-- 站长形象区 -->
+      <div class="about-hero reveal">
+        <div class="avatar-spin" style="margin:0 auto 20px">✦</div>
+        <h1 class="ph-title" style="font-size:2rem">关于<span class="grad-text">本站</span></h1>
+        <p class="ph-sub" id="about-motto"></p>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap" id="about-socials"></div>
+      </div>
+
+      <!-- 站点数据速览 -->
+      <div class="glass glass-lux reveal" style="position:relative;padding:22px 24px;margin-bottom:26px">
+        <div class="stats-grid" id="about-stats"></div>
+      </div>
+
+      <!-- 建站初衷 -->
+      <div class="glass reveal" style="position:relative;padding:26px clamp(16px,3vw,34px);margin-bottom:26px">
+        <div class="section-title" style="margin-bottom:14px">建站初衷 <span class="en">WHY</span></div>
+        <p class="text-sub" style="font-size:.95rem;line-height:2">
+          这个博客诞生于一个很朴素的念头：<strong style="color:var(--accent-4)">把学到的东西写下来，把走过的路记下来</strong>。
+          2022 年夏天，我写下这个站的第一行代码，从此它成了我的"数字自留地"——技术长文沉淀思考，科幻随笔仰望星空，
+          留言板连接每一个愿意停留的旅人。四套主题、满屏动效、纯前端离线运行，都是我对"极致体验"这四个字的偏执注解。
+        </p>
+        <p class="text-sub" style="font-size:.95rem;line-height:2;margin-top:10px">
+          站名 <strong style="color:var(--accent)">NOVA</strong> 取自"新星"：一颗恒星在生命最后阶段的璀璨爆发。
+          愿我们都能在各自的轨道上，燃烧出属于自己的光。
+        </p>
+      </div>
+
+      <!-- 开发技术栈 -->
+      <div class="glass reveal" style="position:relative;padding:26px clamp(16px,3vw,34px);margin-bottom:26px">
+        <div class="section-title" style="margin-bottom:16px">开发技术 <span class="en">TECH STACK</span></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px" id="about-tech"></div>
+      </div>
+
+      <!-- 站点特色功能 -->
+      <div class="glass reveal" style="position:relative;padding:26px clamp(16px,3vw,34px);margin-bottom:26px">
+        <div class="section-title" style="margin-bottom:16px">特色功能 <span class="en">FEATURES</span></div>
+        <div class="about-grid" id="about-features"></div>
+      </div>
+
+      <!-- 个人履历时间轴 -->
+      <div class="glass reveal" style="position:relative;padding:26px clamp(16px,3vw,34px);margin-bottom:26px">
+        <div class="section-title" style="margin-bottom:20px">个人履历 <span class="en">TIMELINE</span></div>
+        <div class="timeline" id="about-timeline"></div>
+      </div>
+
+      <!-- 运营说明 -->
+      <div class="glass reveal" style="position:relative;padding:26px clamp(16px,3vw,34px)">
+        <div class="section-title" style="margin-bottom:14px">运营说明 <span class="en">NOTICE</span></div>
+        <ul class="text-sub" style="font-size:.9rem;line-height:2.2;list-style:none">
+          <li>🛰️ 本站为纯前端项目：HTML5 + CSS3 + Tailwind CSS v3 + 原生 JavaScript，无需服务器接口即可完整运行。</li>
+          <li>💾 点赞、评论、收藏、阅读记录、主题配置等数据全部保存在浏览器 LocalStorage，<b style="color:var(--accent)">刷新、关闭浏览器均不会丢失</b>；清理浏览器数据或点击"重置"会清空它们。</li>
+          <li>📡 文章数据为本地模拟数据，用于演示全站检索、筛选、统计与推荐能力。</li>
+          <li>🔌 支持直接双击 HTML 文件离线打开，也支持上传至任意静态服务器部署上线。</li>
+          <li>🧭 二次开发建议：模拟数据集中在 assets/js/data/ 目录，主题配色集中在 assets/css/theme.css，按需扩展即可。</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/about.js"></script>
+</body>
+</html>

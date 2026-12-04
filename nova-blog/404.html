@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070f" />
+  <title>404 · 信号丢失 · NOVA BLOG</title>
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/effects.css" />
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        document.documentElement.setAttribute('data-theme', s.theme || 'dark');
+        document.documentElement.setAttribute('data-fs', s.fontSize || 'normal');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- 科幻风 404 失效页面：故障闪烁数字 + 星空背景 + 返回引导 -->
+  <div class="notfound-wrap">
+    <div class="notfound-code">404</div>
+    <div class="notfound-title">🛰️ 信号丢失 · SIGNAL LOST</div>
+    <p class="notfound-desc">你访问的页面漂出了已知星系，可能已被吸进黑洞或从未存在<br />
+      <span style="font-size:.78rem">系统将在 <b class="text-accent" id="nf-count">10</b> 秒后自动返航至首页</span></p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+      <a href="index.html" class="btn btn-primary">🏠 返回首页</a>
+      <a href="index.html#articles" class="btn">📚 浏览文章</a>
+      <a href="message.html" class="btn btn-ghost">💬 去留言板报告异常</a>
+      <button class="btn btn-ghost" id="nf-stay">🛸 拒绝返航（取消倒计时）</button>
+    </div>
+    <div style="margin-top:40px;font-size:.72rem;color:var(--text-dim);letter-spacing:2px">
+      ERROR CODE: 0x404 · SECTOR: UNKNOWN · NAVIGATION OFFLINE
+    </div>
+  </div>
+
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/notfound.js"></script>
+</body>
+</html>

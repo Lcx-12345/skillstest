@@ -1,0 +1,230 @@
+/* ============================================================
+   NOVA BLOG - 主题变量系统 (theme.css)
+   四套主题：深空暗黑 dark / 简约亮色 light / 护眼墨绿 green / 赛博朋克 cyber
+   全站控件均通过 CSS 变量取色，切换主题即切换变量，过渡由 transition 控制
+   ============================================================ */
+
+/* ---------- 基础重置 ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  /* 主题切换时全站颜色平滑过渡 */
+  -webkit-transition: none;
+}
+
+body {
+  font-family: 'JetBrains Mono', 'Fira Code', 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  background: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* 主题切换平滑过渡：颜色类属性统一 0.45s 缓动 */
+  transition: background 0.45s ease, color 0.45s ease;
+  /* 壁纸由 JS 设置在 body::before 使用的变量上 */
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 锚点定位偏移修正（顶部有固定导航栏） */
+:target, [id] { scroll-margin-top: 96px; }
+
+/* 选中文本配色 */
+::selection { background: var(--accent-glow); color: #fff; }
+
+/* ---------- 深空暗黑（默认主题） ---------- */
+:root, html[data-theme='dark'] {
+  --bg-body: #05070f;
+  --bg-deep: #02040a;
+  --bg-panel: rgba(13, 18, 36, 0.72);
+  --bg-panel-solid: #0d1224;
+  --bg-card: rgba(17, 24, 48, 0.62);
+  --bg-card-hover: rgba(24, 33, 64, 0.85);
+  --bg-input: rgba(10, 15, 32, 0.85);
+  --bg-inset: rgba(6, 10, 22, 0.8);
+
+  --text-main: #e8f4ff;
+  --text-sub: #9db2d6;
+  --text-dim: #5f739c;
+  --text-title: #f2f8ff;
+
+  --accent: #38bdf8;          /* 电光冰蓝 */
+  --accent-2: #22d3ee;        /* 荧光青 */
+  --accent-3: #a78bfa;        /* 霓虹紫 */
+  --accent-4: #fb923c;        /* 赛博橙 */
+  --accent-glow: rgba(56, 189, 248, 0.35);
+  --accent-grad: linear-gradient(135deg, #38bdf8 0%, #22d3ee 45%, #a78bfa 100%);
+  --accent-grad-warm: linear-gradient(135deg, #fb923c 0%, #f472b6 100%);
+
+  --border-main: rgba(56, 189, 248, 0.18);
+  --border-strong: rgba(56, 189, 248, 0.45);
+  --border-dim: rgba(120, 150, 210, 0.14);
+
+  --shadow-panel: 0 18px 60px rgba(2, 6, 18, 0.65);
+  --shadow-glow: 0 0 28px rgba(56, 189, 248, 0.28);
+  --shadow-glow-strong: 0 0 42px rgba(56, 189, 248, 0.5);
+
+  --glass-blur: 18px;
+  --glass-bg: rgba(11, 16, 34, 0.62);
+  --glass-border: rgba(150, 190, 255, 0.14);
+
+  --mark-bg: rgba(251, 146, 60, 0.28);
+  --mark-color: #ffd7a8;
+  --code-bg: #060a18;
+  --scroll-thumb: rgba(56, 189, 248, 0.35);
+  --wallpaper-opacity: 0.85;
+  --reader-overlay: rgba(3, 6, 16, 0.5);
+}
+
+/* ---------- 简约亮色 ---------- */
+html[data-theme='light'] {
+  --bg-body: #eef4fb;
+  --bg-deep: #e2ebf6;
+  --bg-panel: rgba(255, 255, 255, 0.82);
+  --bg-panel-solid: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-hover: #ffffff;
+  --bg-input: rgba(255, 255, 255, 0.95);
+  --bg-inset: rgba(228, 238, 250, 0.9);
+
+  --text-main: #17253c;
+  --text-sub: #48607f;
+  --text-dim: #7d90ad;
+  --text-title: #0b1433;
+
+  --accent: #0284c7;
+  --accent-2: #0891b2;
+  --accent-3: #7c3aed;
+  --accent-4: #ea580c;
+  --accent-glow: rgba(2, 132, 199, 0.25);
+  --accent-grad: linear-gradient(135deg, #0284c7 0%, #0891b2 45%, #7c3aed 100%);
+  --accent-grad-warm: linear-gradient(135deg, #ea580c 0%, #db2777 100%);
+
+  --border-main: rgba(2, 132, 199, 0.2);
+  --border-strong: rgba(2, 132, 199, 0.5);
+  --border-dim: rgba(30, 60, 100, 0.14);
+
+  --shadow-panel: 0 16px 48px rgba(30, 60, 110, 0.14);
+  --shadow-glow: 0 0 24px rgba(2, 132, 199, 0.22);
+  --shadow-glow-strong: 0 0 38px rgba(2, 132, 199, 0.38);
+
+  --glass-blur: 16px;
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.75);
+
+  --mark-bg: rgba(234, 88, 12, 0.2);
+  --mark-color: #b45309;
+  --code-bg: #0f172a;
+  --scroll-thumb: rgba(2, 132, 199, 0.4);
+  --wallpaper-opacity: 0.16;
+  --reader-overlay: rgba(240, 246, 254, 0.55);
+}
+
+/* ---------- 护眼墨绿 ---------- */
+html[data-theme='green'] {
+  --bg-body: #0c1a12;
+  --bg-deep: #071109;
+  --bg-panel: rgba(16, 34, 24, 0.78);
+  --bg-panel-solid: #10220f;
+  --bg-card: rgba(20, 40, 28, 0.66);
+  --bg-card-hover: rgba(28, 52, 36, 0.9);
+  --bg-input: rgba(14, 28, 20, 0.9);
+  --bg-inset: rgba(9, 20, 14, 0.85);
+
+  --text-main: #d8ecd8;
+  --text-sub: #9ec8a8;
+  --text-dim: #6a9478;
+  --text-title: #eafbee;
+
+  --accent: #34d399;
+  --accent-2: #a3e635;
+  --accent-3: #2dd4bf;
+  --accent-4: #fbbf24;
+  --accent-glow: rgba(52, 211, 153, 0.3);
+  --accent-grad: linear-gradient(135deg, #34d399 0%, #a3e635 55%, #2dd4bf 100%);
+  --accent-grad-warm: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+
+  --border-main: rgba(52, 211, 153, 0.18);
+  --border-strong: rgba(52, 211, 153, 0.45);
+  --border-dim: rgba(120, 180, 140, 0.14);
+
+  --shadow-panel: 0 18px 60px rgba(2, 12, 6, 0.6);
+  --shadow-glow: 0 0 26px rgba(52, 211, 153, 0.26);
+  --shadow-glow-strong: 0 0 40px rgba(52, 211, 153, 0.45);
+
+  --glass-blur: 18px;
+  --glass-bg: rgba(14, 30, 20, 0.66);
+  --glass-border: rgba(160, 230, 180, 0.14);
+
+  --mark-bg: rgba(251, 191, 36, 0.22);
+  --mark-color: #fde68a;
+  --code-bg: #081208;
+  --scroll-thumb: rgba(52, 211, 153, 0.35);
+  --wallpaper-opacity: 0.7;
+  --reader-overlay: rgba(5, 14, 8, 0.45);
+}
+
+/* ---------- 赛博朋克 ---------- */
+html[data-theme='cyber'] {
+  --bg-body: #0d0518;
+  --bg-deep: #080210;
+  --bg-panel: rgba(30, 10, 45, 0.72);
+  --bg-panel-solid: #1e0a2d;
+  --bg-card: rgba(38, 14, 58, 0.62);
+  --bg-card-hover: rgba(52, 20, 78, 0.85);
+  --bg-input: rgba(24, 8, 38, 0.9);
+  --bg-inset: rgba(16, 5, 28, 0.85);
+
+  --text-main: #ffe9fb;
+  --text-sub: #d9a8e8;
+  --text-dim: #9b6ab0;
+  --text-title: #fff3ff;
+
+  --accent: #f0abfc;          /* 霓虹粉紫 */
+  --accent-2: #22d3ee;        /* 荧光青 */
+  --accent-3: #fb7185;        /* 霓虹红 */
+  --accent-4: #fbbf24;        /* 朋克黄 */
+  --accent-glow: rgba(240, 171, 252, 0.35);
+  --accent-grad: linear-gradient(135deg, #f0abfc 0%, #fb7185 50%, #fbbf24 100%);
+  --accent-grad-warm: linear-gradient(135deg, #fbbf24 0%, #fb7185 100%);
+
+  --border-main: rgba(240, 171, 252, 0.2);
+  --border-strong: rgba(240, 171, 252, 0.5);
+  --border-dim: rgba(200, 130, 220, 0.16);
+
+  --shadow-panel: 0 18px 60px rgba(8, 2, 16, 0.68);
+  --shadow-glow: 0 0 28px rgba(240, 171, 252, 0.3);
+  --shadow-glow-strong: 0 0 44px rgba(240, 171, 252, 0.55);
+
+  --glass-blur: 18px;
+  --glass-bg: rgba(26, 8, 40, 0.62);
+  --glass-border: rgba(240, 171, 252, 0.16);
+
+  --mark-bg: rgba(34, 211, 238, 0.24);
+  --mark-color: #a5f3fc;
+  --code-bg: #100418;
+  --scroll-thumb: rgba(240, 171, 252, 0.4);
+  --wallpaper-opacity: 0.85;
+  --reader-overlay: rgba(6, 2, 12, 0.5);
+}
+
+/* ---------- 滚动条统一美化 ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 8px;
+  border: 2px solid var(--bg-deep);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+/* Firefox 滚动条 */
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--bg-deep); }
+
+/* ---------- Tailwind Play CDN 基础适配（防止闪烁） ---------- */
+[v-cloak], .hide-before-ready { display: none !important; }
+
+/* ---------- 全局字体调节（JS 写入 html.style） ---------- */
+html[data-fs='small']  { font-size: 14px; }
+html[data-fs='normal'] { font-size: 16px; }
+html[data-fs='large']  { font-size: 18px; }

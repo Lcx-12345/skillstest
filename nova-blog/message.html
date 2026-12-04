@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070f" />
+  <title>访客留言板 · NOVA BLOG</title>
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/effects.css" />
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        document.documentElement.setAttribute('data-theme', s.theme || 'dark');
+        document.documentElement.setAttribute('data-fs', s.fontSize || 'normal');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <main class="container-nova" style="padding-bottom:60px">
+      <div class="page-hero reveal">
+        <div class="ph-title">访客<span class="grad-text">留言板</span></div>
+        <div class="ph-sub">MESSAGE BOARD · 全站公开的言论广场，你的每一句话都会被认真阅读</div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6 items-start">
+        <!-- 左侧：留言列表 -->
+        <section class="reveal">
+          <div class="glass glass-lux" style="position:relative;padding:22px 24px;margin-bottom:18px" id="msg-stats"></div>
+          <div id="msg-list"></div>
+          <div id="msg-empty"></div>
+        </section>
+
+        <!-- 右侧：留言表单 + 指引 -->
+        <aside class="reveal">
+          <div class="glass side-panel" id="msg-form-panel">
+            <div class="sp-title">✍️ 发表留言</div>
+            <input class="input-nova" id="msg-nick" placeholder="昵称（必填，最多 20 字）" maxlength="20" style="margin-bottom:10px" />
+            <textarea class="input-nova" id="msg-content" maxlength="300" placeholder="写下你想说的话…（2~300 字）" style="min-height:120px"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+              <span style="font-size:.72rem;color:var(--text-dim)">字数：<b class="text-accent" id="msg-count">0</b>/300</span>
+              <button class="btn btn-primary" id="msg-submit">🚀 发布留言</button>
+            </div>
+            <div style="font-size:.68rem;color:var(--text-dim);margin-top:12px;border-top:1px dashed var(--border-dim);padding-top:10px;line-height:1.8">
+              ⚠️ 发布规范：禁止纯空白内容、超长刷屏、频繁重复发布；系统会自动拦截违规输入。
+            </div>
+          </div>
+          <div class="glass side-panel" id="msg-tips"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/message.js"></script>
+</body>
+</html>

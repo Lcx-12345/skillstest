@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070f" />
+  <meta name="description" content="NOVA BLOG - 星际科技风格个人技术博客，分享前端、AI、深空探索与数字生活。" />
+  <title>NOVA BLOG · 星际科技风个人博客 | 首页</title>
+  <!-- Tailwind CSS v3 本地运行时（离线可用） -->
+  <script src="assets/vendor/tailwind.js"></script>
+  <!-- 站点样式：主题变量 → 基础排版 → 组件 → 特效 -->
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/effects.css" />
+  <!-- 主题预载：读取本地偏好，杜绝刷新时主题闪烁 -->
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        document.documentElement.setAttribute('data-theme', s.theme || 'dark');
+        document.documentElement.setAttribute('data-fs', s.fontSize || 'normal');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ==================== 首页横幅 Banner ==================== -->
+  <section class="hero-banner" id="hero">
+    <div class="hero-nebula" data-plx="0.12"></div>
+    <!-- 动态浮动装饰元素（HUD 信息牌） -->
+    <div class="hero-float f1">🖥️ 累计访问 <b>实时统计</b></div>
+    <div class="hero-float f2">🛰️ 文章数据 <b>本地持久化</b></div>
+    <div class="hero-float f3">⚡ 主题系统 <b>四套配色</b></div>
+    <div class="hero-inner">
+      <span class="hero-badge">✦ WELCOME TO NOVA BLOG ✦</span>
+      <h1 class="hero-title">探索<span class="grad-text">代码与宇宙</span>的交汇点</h1>
+      <p class="hero-sub"><span id="hero-typewriter"></span></p>
+      <p class="hero-sign">—— Code the Galaxy · 在代码里仰望星空 ——</p>
+      <div class="hero-btns">
+        <a href="#articles" class="btn btn-primary">🚀 开始阅读</a>
+        <a href="message.html" class="btn">💬 访客留言</a>
+        <a href="about.html" class="btn btn-ghost">🛸 关于本站</a>
+      </div>
+      <!-- 头部数据速览 -->
+      <div class="hero-stats" id="hero-stats"></div>
+    </div>
+  </section>
+
+  <div class="page-wrapper">
+    <main>
+      <!-- ==================== 数据统计大屏 ==================== -->
+      <div class="container-nova" style="margin-top:34px">
+        <div class="glass glass-lux reveal" style="position:relative;padding:22px 24px" id="stats-panel">
+          <div class="section-title" style="margin-bottom:18px">全站数据大屏 <span class="en">LIVE TELEMETRY</span></div>
+          <div class="stats-grid" id="stats-grid"></div>
+        </div>
+      </div>
+
+      <!-- ==================== 主体区：文章陈列 + 侧边栏 ==================== -->
+      <div class="container-nova" id="articles" style="margin-top:44px;padding-bottom:60px">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
+
+          <!-- 左侧：榜单切换 + 标签筛选 + 文章列表 + 分页 -->
+          <section class="reveal">
+            <!-- 多维度榜单切换栏 -->
+            <div class="glass glass-lux" style="position:relative;padding:16px 20px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <div class="section-title" style="font-size:1.1rem">文章矩阵 <span class="en">ARTICLES</span></div>
+                <div class="rank-tabs" id="rank-tabs">
+                  <button class="rank-tab" data-sort="likes">🔥 点赞热度</button>
+                  <button class="rank-tab" data-sort="views">👁 阅读次数</button>
+                  <button class="rank-tab" data-sort="time">⏱ 发布时间</button>
+                </div>
+              </div>
+              <!-- 立体标签云筛选（多标签叠加 + 一键清空） -->
+              <div style="margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <span style="font-size:.78rem;color:var(--text-dim);flex-shrink:0">🏷 标签筛选（可叠加）：</span>
+                <div class="tag-cloud" id="home-tag-cloud"></div>
+                <button class="btn btn-sm btn-danger" id="clear-filter" style="display:none">✕ 清空筛选</button>
+              </div>
+            </div>
+
+            <!-- 文章卡片列表 -->
+            <div id="article-list" style="margin-top:18px;display:flex;flex-direction:column;gap:16px"></div>
+
+            <!-- 分页控件 -->
+            <div class="pagination" id="pagination"></div>
+          </section>
+
+          <!-- 右侧：辅助板块 -->
+          <aside class="reveal">
+            <!-- 个人信息卡片 -->
+            <div class="glass side-panel" id="side-profile"></div>
+            <!-- 实时在线访客模拟 -->
+            <div class="glass side-panel online-panel" id="side-online"></div>
+            <!-- 近期热门浏览记录 -->
+            <div class="glass side-panel" id="side-hot"></div>
+            <!-- 公告滚动通知栏 -->
+            <div class="glass side-panel" id="side-notice"></div>
+            <!-- 阅读偏好推荐 -->
+            <div class="glass side-panel" id="side-pref"></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== 脚本：数据 → 核心 → 页面 ==================== -->
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>
