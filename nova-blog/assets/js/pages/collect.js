@@ -75,7 +75,7 @@
     box.innerHTML = filtered.map(function (a) {
       return '<div class="article-card reveal" style="cursor:default">' +
         '  <input type="checkbox" class="fav-check" style="align-self:center" data-check="' + a.id + '"' + (checked[a.id] ? ' checked' : '') + '>' +
-        '  <div class="ac-cover" style="background:' + a.cover + '" data-goto="' + a.id + '" style="cursor:pointer"></div>' +
+        '  <div class="ac-cover" data-goto="' + a.id + '" style="background:' + a.cover + ';cursor:pointer"></div>' +
         '  <div class="ac-body">' +
         '    <h3 class="ac-title" data-goto="' + a.id + '" style="cursor:pointer">' + u.esc(a.title) + '</h3>' +
         '    <div class="ac-excerpt">' + u.esc(a.excerpt) + '</div>' +
