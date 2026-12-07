@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     NOVA BLOG - 文章详情页 (detail.html?id=xxx)
+     承载：全文阅读 / 点赞收藏分享 / 阅读设置 / 悬浮目录 /
+     上一篇下一篇 / 关联推荐 / 评论区
+     ============================================================ -->
+<html lang="zh-CN" data-theme="dark" data-fs="100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章详情 · Nova Blog</title>
+  <!-- 防闪烁脚本：抢先应用本地主题偏好 -->
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        var t = s.theme || 'dark';
+        if (['dark', 'light', 'green', 'cyber'].indexOf(t) === -1) t = 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-fs', String(s.fontSize || 100));
+      } catch (e) { /* 保持默认 */ }
+    })();
+  </script>
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/effects.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+  <!-- ===== 全局特效与加载层 ===== -->
+  <div id="loader-screen">
+    <div class="loader-ring"><span class="loader-core"></span></div>
+    <div class="loader-word">NOVA BLOG · 文章装载中</div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-pct">0%</div>
+  </div>
+  <div id="page-progress"><i></i></div>
+  <div id="page-transition"></div>
+  <canvas id="fx-canvas"></canvas>
+  <div id="star-lines">
+    <i style="left:6%;animation-duration:7s;animation-delay:0s"></i>
+    <i style="left:22%;animation-duration:9s;animation-delay:2.5s"></i>
+    <i style="left:41%;animation-duration:6s;animation-delay:1.2s"></i>
+    <i style="left:63%;animation-duration:8s;animation-delay:4s"></i>
+    <i style="left:78%;animation-duration:7.5s;animation-delay:.6s"></i>
+    <i style="left:92%;animation-duration:10s;animation-delay:3.2s"></i>
+  </div>
+  <div id="light-bands">
+    <i style="top:-8vh;left:-10vw"></i>
+    <i style="top:36vh;right:-14vw"></i>
+    <i style="bottom:-12vh;left:22vw"></i>
+  </div>
+  <div id="cursor-glow"></div>
+  <div id="cursor-dot"></div>
+
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-wrap">
+      <!-- 文章头部信息（detail.js 渲染） -->
+      <section id="detail-hero" class="detail-hero reveal"></section>
+
+      <div class="detail-grid" style="margin-top:22px">
+        <!-- 主体：操作条 + 正文 + 上下篇 + 关联推荐 + 评论区 -->
+        <div class="detail-main reveal">
+          <div id="action-bar" class="action-bar"></div>
+          <article id="article-content" class="article-content"></article>
+          <div id="prev-next" class="prev-next"></div>
+          <div id="related-box"></div>
+
+          <section id="comment-area" style="margin-top:34px">
+            <h2 class="section-title">💬 评论区 <span class="sub" id="comment-count-label"></span></h2>
+            <!-- 发表评论表单（昵称 + 内容 + 字数计数） -->
+            <div id="comment-form" class="form-block"></div>
+            <!-- 评论列表（滚动加载） -->
+            <div id="comment-list"></div>
+            <!-- 空评论提示 -->
+            <div id="comment-empty" class="empty-state" style="display:none">
+              <div class="icon">🛰️</div>
+              <div class="title">评论区静悄悄</div>
+              <div class="desc">还没有人发言，来抢占第一层楼吧</div>
+            </div>
+            <div id="comment-sentinel"></div>
+          </section>
+        </div>
+
+        <!-- 侧栏：阅读设置 / 目录导航 / 快捷按钮 -->
+        <aside class="detail-side">
+          <div id="reader-settings" class="reader-settings"></div>
+          <div id="toc-panel" class="toc-panel">
+            <h3 class="side-title">📑 目录导航</h3>
+            <div id="toc-list"></div>
+          </div>
+          <div class="qk-col">
+            <button id="qk-home" class="qk-btn">🏠 返回首页</button>
+            <button id="qk-list" class="qk-btn">📰 返回榜单</button>
+            <button id="qk-share" class="qk-btn">🔗 复制链接</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <div id="float-toolbar"></div>
+
+  <!-- ===== 脚本（顺序不可调整） ===== -->
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/detail.js"></script>
+</body>
+</html>

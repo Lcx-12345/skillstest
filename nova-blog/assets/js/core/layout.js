@@ -64,6 +64,7 @@
         '      <div class="search-dropdown glass" id="search-drop"></div>' +
         '    </div>' +
         '    <button class="theme-quick" id="theme-quick" title="快捷切换主题">🌓</button>' +
+        '    <button class="theme-quick" id="settings-quick" title="个性化设置（主题/壁纸/音效/权限）">⚙️</button>' +
         '    <button class="menu-toggle" id="menu-toggle" title="菜单">☰</button>' +
         '  </div>' +
         '</div>';
@@ -77,6 +78,8 @@
 
       // 快捷主题切换
       u.$('#theme-quick').addEventListener('click', function () { NB.theme.cycle(); });
+      // 个性化设置抽屉（主题/壁纸/字号/音效/权限/重置）
+      u.$('#settings-quick').addEventListener('click', function () { NB.ui.openSettings(); });
 
       // 移动端抽屉菜单
       var toggle = u.$('#menu-toggle');

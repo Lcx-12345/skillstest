@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     NOVA BLOG - 首页 (index.html)
+     聚合：Hero 横幅 / 数据大屏 / 榜单文章 / 标签筛选 / 分页 /
+     侧栏（个人卡 / 在线访客 / 热门足迹 / 公告跑马灯 / 偏好推荐）
+     ============================================================ -->
+<html lang="zh-CN" data-theme="dark" data-fs="100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nova Blog - 漂浮在赛博深空的个人空间站，记录前端工程化、人工智能与视觉特效。">
+  <title>Nova Blog · 以光年为尺，丈量代码宇宙</title>
+  <!-- 防闪烁脚本：抢先读取本地主题偏好，先于样式渲染应用 -->
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        var t = s.theme || 'dark';
+        if (['dark', 'light', 'green', 'cyber'].indexOf(t) === -1) t = 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-fs', String(s.fontSize || 100));
+      } catch (e) { /* 存储不可用时保持默认深空主题 */ }
+    })();
+  </script>
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/effects.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+  <!-- ===== 全局特效与加载层（布局脚本的 DOM 依赖，缺一不可） ===== -->
+  <div id="loader-screen">
+    <div class="loader-ring"><span class="loader-core"></span></div>
+    <div class="loader-word">NOVA BLOG · 系统点火中</div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-pct">0%</div>
+  </div>
+  <div id="page-progress"><i></i></div>
+  <div id="page-transition"></div>
+  <canvas id="fx-canvas"></canvas>
+  <!-- 背景流星线：JS 会批量克隆扩充，静态保留 6 条兜底 -->
+  <div id="star-lines">
+    <i style="left:6%;animation-duration:7s;animation-delay:0s"></i>
+    <i style="left:22%;animation-duration:9s;animation-delay:2.5s"></i>
+    <i style="left:41%;animation-duration:6s;animation-delay:1.2s"></i>
+    <i style="left:63%;animation-duration:8s;animation-delay:4s"></i>
+    <i style="left:78%;animation-duration:7.5s;animation-delay:.6s"></i>
+    <i style="left:92%;animation-duration:10s;animation-delay:3.2s"></i>
+  </div>
+  <div id="light-bands">
+    <i style="top:-8vh;left:-10vw"></i>
+    <i style="top:36vh;right:-14vw"></i>
+    <i style="bottom:-12vh;left:22vw"></i>
+  </div>
+  <div id="cursor-glow"></div>
+  <div id="cursor-dot"></div>
+
+  <!-- ===== 吸顶导航（layout.js 动态渲染内部结构） ===== -->
+  <header id="site-header"></header>
+
+  <main>
+    <!-- ===== 头部横幅：打字机简介 + 速览统计 ===== -->
+    <section class="hero">
+      <div class="hero-deco" style="width:70px;height:70px;top:16%;left:8%"></div>
+      <div class="hero-deco" style="width:46px;height:46px;top:24%;right:12%;animation-delay:-2.5s"></div>
+      <div class="hero-deco" style="width:30px;height:30px;bottom:18%;left:18%;animation-delay:-4.5s"></div>
+      <div class="hero-deco" style="width:54px;height:54px;bottom:12%;right:22%;animation-delay:-1.2s"></div>
+      <div class="page-wrap">
+        <span class="hero-badge">🛰️ 深空信号 · 全频段开放</span>
+        <h1 class="hero-title">NOVA BLOG</h1>
+        <p class="hero-line"><span id="hero-typewriter"></span></p>
+        <p class="hero-sign">—— 记录工程、审美与思考的个人空间站</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="hero-go-articles">🚀 开始阅读</button>
+          <button class="btn" id="hero-go-about">🛸 了解本站</button>
+        </div>
+        <div id="hero-stats"></div>
+      </div>
+    </section>
+
+    <div class="page-wrap">
+      <!-- ===== 全站数据可视化大屏（30s 自动刷新） ===== -->
+      <div class="stats-grid reveal" id="stats-grid">
+        <div class="stat-cell"><div class="stat-num" data-stat="runDays">0</div><div class="stat-label">🛰️ 运行天数</div></div>
+        <div class="stat-cell"><div class="stat-num" data-stat="visitTotal">0</div><div class="stat-label">👣 累计访问</div></div>
+        <div class="stat-cell"><div class="stat-num" data-stat="todayVisitors">0</div><div class="stat-label">⚡ 今日访客</div></div>
+        <div class="stat-cell"><div class="stat-num" data-stat="articleCount">0</div><div class="stat-label">📰 文章总数</div></div>
+        <div class="stat-cell"><div class="stat-num" data-stat="commentCount">0</div><div class="stat-label">💬 累计评论</div></div>
+        <div class="stat-cell"><div class="stat-num" data-stat="likeCount">0</div><div class="stat-label">❤️ 全站点赞</div></div>
+        <div class="stat-cell"><div class="stat-num" data-stat="favCount">0</div><div class="stat-label">⭐ 收藏总数</div></div>
+        <div class="stat-cell"><div class="stat-num" data-stat="messageCount">0</div><div class="stat-label">📮 访客留言</div></div>
+      </div>
+
+      <!-- ===== 三栏主体：左筛选 / 中榜单 / 右辅助 ===== -->
+      <div class="home-grid" id="articles">
+        <!-- 左：标签云 + 分类 -->
+        <aside class="filter-col">
+          <div class="side-block reveal">
+            <h3 class="side-title">🏷️ 标签云</h3>
+            <div class="tag-cloud" id="tag-cloud"></div>
+          </div>
+          <div class="side-block reveal">
+            <h3 class="side-title">📂 分类导航</h3>
+            <div class="tag-cloud" id="cat-cloud"></div>
+          </div>
+        </aside>
+
+        <!-- 中：榜单切换 + 筛选条 + 文章列表 + 分页 -->
+        <section>
+          <div class="rank-tabs reveal" id="rank-tabs">
+            <button class="rank-tab active" data-sort="likes">🔥 点赞热度</button>
+            <button class="rank-tab" data-sort="reads">👁 阅读次数</button>
+            <button class="rank-tab" data-sort="time">🕐 最新发布</button>
+          </div>
+          <div id="filter-bar" style="display:none"></div>
+          <div id="article-list"></div>
+          <div class="pagination" id="pagination"></div>
+        </section>
+
+        <!-- 右：个人卡 / 在线访客 / 热门足迹 / 公告 / 偏好推荐 -->
+        <aside class="side-col">
+          <div class="side-block reveal" id="side-profile"></div>
+          <div class="side-block reveal" id="side-online"></div>
+          <div class="side-block reveal" id="side-hot"></div>
+          <div class="side-block reveal" id="side-notice"></div>
+          <div class="side-block reveal" id="side-pref"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <div id="float-toolbar"></div>
+
+  <!-- ===== 脚本：数据分片 → 核心模块 → 页面逻辑（顺序不可调整） ===== -->
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

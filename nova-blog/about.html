@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     NOVA BLOG - 关于本站 (about.html)
+     站长档案 / 数据速览 / 技术栈 / 特色功能 / 履历时间轴 / 运营说明
+     ============================================================ -->
+<html lang="zh-CN" data-theme="dark" data-fs="100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于本站 · Nova Blog</title>
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('nb_settings') || '{}');
+        var t = s.theme || 'dark';
+        if (['dark', 'light', 'green', 'cyber'].indexOf(t) === -1) t = 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-fs', String(s.fontSize || 100));
+      } catch (e) { /* 保持默认 */ }
+    })();
+  </script>
+  <script src="assets/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/effects.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+  <div id="loader-screen">
+    <div class="loader-ring"><span class="loader-core"></span></div>
+    <div class="loader-word">NOVA BLOG · 站长档案解密中</div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-pct">0%</div>
+  </div>
+  <div id="page-progress"><i></i></div>
+  <div id="page-transition"></div>
+  <canvas id="fx-canvas"></canvas>
+  <div id="star-lines">
+    <i style="left:6%;animation-duration:7s;animation-delay:0s"></i>
+    <i style="left:22%;animation-duration:9s;animation-delay:2.5s"></i>
+    <i style="left:41%;animation-duration:6s;animation-delay:1.2s"></i>
+    <i style="left:63%;animation-duration:8s;animation-delay:4s"></i>
+    <i style="left:78%;animation-duration:7.5s;animation-delay:.6s"></i>
+    <i style="left:92%;animation-duration:10s;animation-delay:3.2s"></i>
+  </div>
+  <div id="light-bands">
+    <i style="top:-8vh;left:-10vw"></i>
+    <i style="top:36vh;right:-14vw"></i>
+    <i style="bottom:-12vh;left:22vw"></i>
+  </div>
+  <div id="cursor-glow"></div>
+  <div id="cursor-dot"></div>
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-wrap">
+        <h1>🛸 关于本站</h1>
+        <p>一座漂浮在赛博深空的空间站 · 由星光与代码驱动</p>
+      </div>
+    </section>
+
+    <div class="page-wrap" style="padding-bottom:46px;max-width:960px">
+      <!-- 站长档案卡 + 数据速览（about.js 渲染） -->
+      <div id="about-profile" class="reveal"></div>
+      <div id="about-stats" class="stats-grid reveal" style="margin-top:18px"></div>
+
+      <!-- 建站初衷 -->
+      <div class="side-block reveal" style="margin-top:22px">
+        <h3 class="side-title">🌟 建站初衷</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.9;color:var(--text2)">
+          技术博客的尽头不是流量，而是<em style="color:var(--accent2)">把知识缝进自己的认知网络</em>。
+          这里记录我在前端工程化、人工智能与视觉特效上的实战与复盘——
+          每篇文章都是一次公开的思考练习。同时这也是一次「本地优先」理念的实验：
+          整站没有任何后端，你的点赞、评论、收藏全部保存在你自己的浏览器里，数据主权完全归你。
+        </p>
+      </div>
+
+      <!-- 技术栈（feature 卡片阵列） -->
+      <h2 class="section-title reveal" style="margin-top:34px">🧰 开发使用技术</h2>
+      <div id="about-stack" class="reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px"></div>
+
+      <!-- 特色功能 -->
+      <h2 class="section-title reveal" style="margin-top:34px">✨ 网站特色功能</h2>
+      <div id="about-features" class="reveal" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px"></div>
+
+      <!-- 站长履历时间轴 -->
+      <h2 class="section-title reveal" style="margin-top:34px">🧭 站长履历</h2>
+      <div id="about-timeline" class="timeline reveal"></div>
+
+      <!-- 运营说明 -->
+      <div class="side-block reveal" style="margin-top:34px">
+        <h3 class="side-title">📡 运营说明</h3>
+        <ul style="margin:0;padding-left:20px;font-size:14px;line-height:2;color:var(--text2)">
+          <li>更新频率：每周 1~2 篇，专题连载优先；重大版本会发全站公告。</li>
+          <li>内容授权：文章允许非商用转载，需署名并附原文链接。</li>
+          <li>数据说明：评论、点赞、收藏等互动数据仅存于访客本机，站长无法查看，卸载浏览器数据即彻底删除。</li>
+          <li>联系方式：页脚邮箱 nova@nova.blog，或到<a href="message.html" style="color:var(--accent)">留言板</a>发射信号。</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <div id="float-toolbar"></div>
+
+  <script src="assets/js/data/articles1.js"></script>
+  <script src="assets/js/data/articles2.js"></script>
+  <script src="assets/js/data/articles3.js"></script>
+  <script src="assets/js/core/config.js"></script>
+  <script src="assets/js/core/storage.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/theme.js"></script>
+  <script src="assets/js/core/audio.js"></script>
+  <script src="assets/js/core/ui.js"></script>
+  <script src="assets/js/core/fx.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/about.js"></script>
+</body>
+</html>

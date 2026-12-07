@@ -151,7 +151,7 @@
               NB.fx.varReveal.unobserve(en.target); // 只触发一次，避免重复动画
             }
           });
-        }, { threshold: 0.08 });
+        }, { threshold: 0, rootMargin: '0px 0px -30px 0px' });
       }
       u.$$('.reveal:not(.in)').forEach(function (el) { NB.fx.varReveal.observe(el); });
     },
