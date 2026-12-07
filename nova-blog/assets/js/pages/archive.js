@@ -19,7 +19,9 @@
       '  <span class="badge badge-accent">📡 全站共 ' + total + ' 篇广播</span>' +
       '  <span class="badge">🗓 跨度 ' + years[years.length - 1] + ' ~ ' + years[0] + ' 年</span>' +
       years.map(function (y) {
-        return '<button class="page-btn" data-year="' + y + '">' + y + ' 年 · ' + archive[y].length + ' 篇</button>';
+        // 年份文章数 = 该年各月份文章数之和（archive 为两级嵌套结构）
+        var n = Object.keys(archive[y]).reduce(function (s, m) { return s + archive[y][m].length; }, 0);
+        return '<button class="page-btn" data-year="' + y + '">' + y + ' 年 · ' + n + ' 篇</button>';
       }).join('') +
       '</div>';
     // 年份导航点击：平滑滚动到对应年份节点
@@ -30,20 +32,17 @@
       if (y) u.scrollTo(y, 90);
     });
 
-    /* ---------- 时间轴：年 → 月 → 文章条目 ---------- */
+    /* ---------- 时间轴：年 → 月 → 文章条目 ----------
+       NB.data.archive() 返回 { 年份: { 月份: [文章...] } }，月份内已按日期倒序 */
     var html = '';
     years.forEach(function (y) {
-      // 该年份文章按月分组（月份内按日期倒序）
-      var byMonth = {};
-      archive[y].slice().sort(function (a, b) { return b.publishTime.localeCompare(a.publishTime); })
-        .forEach(function (a) {
-          var m = a.publishTime.slice(5, 7) + ' 月';
-          (byMonth[m] = byMonth[m] || []).push(a);
-        });
-      html += '<div class="tl-year" id="year-' + y + '">' + y + ' 年<span class="sub" style="font-size:13px;font-weight:400;color:var(--text2);margin-left:10px">' + archive[y].length + ' 篇</span></div>';
-      Object.keys(byMonth).sort().reverse().forEach(function (m) {
-        html += '<div class="tl-month">🗓 ' + m + '</div>';
-        html += byMonth[m].map(function (a) {
+      // 该年份下的月份键（01~12），倒序排列使最新月份在前
+      var months = Object.keys(archive[y]).sort().reverse();
+      var yearCount = months.reduce(function (s, m) { return s + archive[y][m].length; }, 0);
+      html += '<div class="tl-year" id="year-' + y + '">' + y + ' 年<span class="sub" style="font-size:13px;font-weight:400;color:var(--text2);margin-left:10px">' + yearCount + ' 篇</span></div>';
+      months.forEach(function (m) {
+        html += '<div class="tl-month">🗓 ' + Number(m) + ' 月</div>';
+        html += archive[y][m].map(function (a) {
           return '<div class="tl-item" data-goto="' + a.id + '">' +
             '  <span class="tl-date">' + a.publishTime.slice(5, 10) + '</span>' +
             '  <span class="tl-title">' + u.esc(a.title) + '</span>' +

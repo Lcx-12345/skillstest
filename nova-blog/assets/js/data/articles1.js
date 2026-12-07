@@ -185,7 +185,7 @@
       category: "人工智能", tags: ["AI", "大模型", "Node.js"],
       author: "Nova",
       publishTime: "2026-07-26 09:00:00", updateTime: "2026-08-02 19:45:00",
-      reads: 40127, likes: 2954, favs: 2210,
+      reads: 58412, likes: 2954, favs: 2210,
       cover: "linear-gradient(135deg,#22d3ee,#10b981,#84cc16)",
       excerpt: "量化、稀疏、显存交换三管齐下，24GB 显存也能流畅推理 70B 大模型。附完整部署脚本与压测数据，从下载到对外服务只需二十分钟。",
       content: [

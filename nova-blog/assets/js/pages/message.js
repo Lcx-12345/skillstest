@@ -56,16 +56,19 @@
       return;
     }
     empty.style.display = 'none';
+    /* messages() 返回时间倒序（最新在前），直接顺序渲染即可；
+       楼层号 = 总数 - 下标：最早的留言是 #1 楼，最新留言楼层最高 */
     var html = '';
-    for (var i = total - 1; i >= 0; i--) {       // 倒序渲染 = 最新在最上
+    for (var i = 0; i < total; i++) {
       var m = list[i];
+      var floorNo = total - i;                     // 倒序列表：越靠前楼层越高
       var hue = u.hueOf(m.nick);
       html += '<div class="message-item reveal in">' +
         '  <span class="msg-avatar" style="--h:' + hue + '">' + u.esc(m.nick.charAt(0).toUpperCase()) + '</span>' +
         '  <div class="msg-main">' +
         '    <div class="msg-head">' +
         '      <span class="msg-nick">' + u.esc(m.nick) + (m.mine ? '<span class="mine-tag" style="margin-left:6px;font-size:10.5px;padding:1px 7px;border-radius:999px;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff">我</span>' : '') + '</span>' +
-        '      <span class="msg-floor">#' + (i + 1) + ' 楼</span>' +
+        '      <span class="msg-floor">#' + floorNo + ' 楼</span>' +
         '      <span class="msg-time">' + m.time + '</span>' +
         '    </div>' +
         '    <div class="msg-content">' + u.esc(m.content) + '</div>' +
