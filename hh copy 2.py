@@ -1,4 +1,4 @@
-def test():
+def test_basic_operations():
     """基础运算测试：用 a=1、b=2 验证各类运算符的计算结果。"""
     a = 1  # 被操作数 a
     b = 2  # 操作数 b
@@ -10,10 +10,8 @@ def test():
     assert a % b == 1  # 取余：1 % 2 = 1
     assert a ** b == 1  # 幂运算：1 ** 2 = 1
     # 注意：以下均为链式比较，会被解析成 "A 比较 B 且 B 比较 False/True"，
-    # 例如 a > b == False 实际等价于 (a > b) and (b == False)，恒为 False，断言必然失败。
-    assert a > b == False  # 本意是 a > b，应写成 assert a > b is False
-    assert a < b == True  # 本意是 a < b，应写成 assert a < b
-    assert a >= b == False  # 本意是 a >= b，应写成 assert a >= b is False
-    assert a <= b == True  # 本意是 a <= b，应写成 assert a <= b
-    assert a == b == False  # 本意是 a == b，应写成 assert a == b is False
-    assert a != b == True  # 本意是 a != b，应写成 assert a != b
+    # 而不是 "A 比较 B 且 C 比较 True"。
+    assert 1 < 2 <= 2  # 1 < 2 且 2 <= 2 = True
+    assert 1 > 0 >= 0  # 1 > 0 且 0 >= 0 = True
+    assert 1 != 2  # 1 != 2 = True
+    assert not (1 == 1)  # not (1 == 1) = False

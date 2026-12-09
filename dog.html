@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>小狗</title>
+<style>
+  body { display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0; background:#87CEEB; }
+  .dog { position:relative; width:200px; height:180px; }
+  .head { position:absolute; top:20px; left:40px; width:120px; height:100px; background:#D4A055; border-radius:50%; }
+  .ear-l, .ear-r { position:absolute; top:10px; width:40px; height:60px; background:#B8862E; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; }
+  .ear-l { left:30px; transform:rotate(-20deg); }
+  .ear-r { right:30px; transform:rotate(20deg); }
+  .eye-l, .eye-r { position:absolute; top:50px; width:14px; height:14px; background:#222; border-radius:50%; }
+  .eye-l { left:70px; }
+  .eye-r { right:70px; }
+  .nose { position:absolute; top:75px; left:50%; transform:translateX(-50%); width:18px; height:12px; background:#222; border-radius:50%; }
+  .body { position:absolute; top:110px; left:55px; width:90px; height:60px; background:#D4A055; border-radius:50% 50% 40% 40%; }
+  .leg-l, .leg-r { position:absolute; top:160px; width:20px; height:30px; background:#B8862E; border-radius:10px; }
+  .leg-l { left:70px; }
+  .leg-r { right:70px; }
+  .tail { position:absolute; top:120px; right:40px; width:40px; height:12px; background:#B8862E; border-radius:50%; transform:rotate(-30deg); }
+</style>
+</head>
+<body>
+  <div class="dog">
+    <div class="tail"></div>
+    <div class="body"></div>
+    <div class="leg-l"></div>
+    <div class="leg-r"></div>
+    <div class="head"></div>
+    <div class="ear-l"></div>
+    <div class="ear-r"></div>
+    <div class="eye-l"></div>
+    <div class="eye-r"></div>
+    <div class="nose"></div>
+  </div>
+</body>
+</html>
