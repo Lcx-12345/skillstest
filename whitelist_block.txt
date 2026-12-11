@@ -107,3 +107,12 @@ ide.byted.org
 sast.bytedance.com
 p26-icube-feedback-sign.byteimg.com
 api.trae.ai
+ai.gitee.com
+api.openai.com
+res.gcloudcache.com
+res.volccdn.com
+lf-c-flwb.bytetos.com
+tosv.byted.org
+starling.snssdk.com
+lf3-static.bytednsdoc.com
+config.gcloudcache.com

@@ -57,6 +57,9 @@ ALLOW_HOSTS = {
     "lf-flow-web-cdn.doubao.com",
     "acnx5lvud8y9.feishu.cn",
     "trae-tob-docs-online.tos-cn-beijing.volces.com",
+    "res.volccdn.com/obj/volc-console-fe",
+    "signin.volcengine.com",
+    "res.gcloudcache.com"
 }
 # 是否支持 "*.example.com" 形式的通配后缀
 ENABLE_WILDCARD = True

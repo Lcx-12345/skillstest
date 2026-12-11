@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tailwind 基础层重置后，本项目所有视觉样式在 main.css 中接管 */

@@ -1,0 +1,13 @@
+{
+  "name": "nebula-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEBULA 星云志 —— 赛博科幻风纯前端个人博客（HTML5 / CSS3 / Tailwind CSS v3 / 原生 JavaScript）",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --minify",
+    "dev:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

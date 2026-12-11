@@ -29,3 +29,10 @@ acnx5lvud8y9.feishu.cn
 ide-copilot-online.tos-cn-beijing.volces.com
 p11-market.byteimg.com
 trae-tob-docs-online.tos-cn-beijing.volces.com
+cdn-tos-cn.bytedance.net
+bytegate.zijieapi.com
+signin.volcengine.com
+meego-dr.larkoffice.com
+res.gcloudcache.com
+mcs.snssdk.com
+console.volcengine.com
