@@ -9,16 +9,18 @@ def quick_sort(arr):
         return arr
     # 取中间元素为基准，避免输入已排序时退化成 O(n^2)
     pivot = arr[len(arr) // 2]
-    # 三路划分：等于基准的元素单独收集，重复元素多时也能保持效率
-    left = [x for x in arr if x < pivot]
-    middle = [x for x in arr if x == pivot]
-    right = [x for x in arr if x > pivot]
+    # 三路划分：一次遍历完成分组，避免对 arr 反复扫描
+    # 等于基准的元素单独收集，重复元素多时也能保持效率
+    left, middle, right = [], [], []
+    for x in arr:
+        if x < pivot:
+            left.append(x)
+        elif x > pivot:
+            right.append(x)
+        else:
+            middle.append(x)
     return quick_sort(left) + middle + quick_sort(right)
 
-
-if __name__ == "__main__":
-    data = [3, 6, 1, 8, 2, 9, 4]
-    print(quick_sort(data))
 
 def test_quick_sort():
     # 一般乱序
@@ -36,4 +38,9 @@ def test_quick_sort():
     # 边界：空列表
     data = []
     assert quick_sort(data) == []
+
+
+if __name__ == "__main__":
+    data = [3, 6, 1, 8, 2, 9, 4]
+    print(quick_sort(data))
     
