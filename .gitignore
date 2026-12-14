@@ -1,0 +1,2 @@
+# mitmproxy 抓包文件，包含明文凭据，禁止提交
+record.mitm
