@@ -1,0 +1,4 @@
+- [ ] `person["id_card"]` 与 `test_person` 断言使用的身份证号字面量完全一致
+- [ ] `python -m pytest /workspace/test.py -v` 输出 1 passed，无 AssertionError
+- [ ] `python /workspace/test.py` 正常打印姓名、电话、身份证号码，退出码 0
+- [ ] 未引入本次范围外的逻辑（如身份证号校验、结构重构）
