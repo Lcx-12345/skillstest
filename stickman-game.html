@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>火柴人跑酷 · Stickman Run</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; overflow:hidden; background:#0d1117; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  #wrap { position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+  canvas { display:block; max-width:100%; max-height:100%; touch-action:none; }
+  .hud { position:absolute; top:18px; left:24px; color:#e6edf3; font-size:15px; letter-spacing:1px; user-select:none; pointer-events:none; }
+  .hud b { color:#4ade80; font-size:22px; }
+  .hud .best { margin-top:4px; font-size:12px; color:#8b949e; }
+  .tip { position:absolute; bottom:16px; width:100%; text-align:center; color:#6e7681; font-size:12px; user-select:none; pointer-events:none; }
+  .overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(13,17,23,.82); backdrop-filter:blur(4px); color:#e6edf3; text-align:center; padding:20px; transition:opacity .3s; }
+  .overlay.hidden { opacity:0; pointer-events:none; }
+  .overlay h1 { font-size:36px; letter-spacing:6px; margin-bottom:10px; color:#fff; }
+  .overlay h1 span { color:#4ade80; }
+  .overlay p { color:#8b949e; font-size:14px; line-height:1.9; }
+  .overlay .btn { margin-top:26px; padding:12px 40px; border-radius:999px; background:#4ade80; color:#04120a; font-weight:700; font-size:16px; letter-spacing:2px; cursor:pointer; border:0; transition:transform .15s, box-shadow .15s; }
+  .overlay .btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(74,222,128,.35); }
+  .score-final { font-size:52px; color:#4ade80; font-weight:800; margin:8px 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div class="hud">
+    <div>分数 <b id="score">0</b></div>
+    <div class="best">最高 <span id="best">0</span></div>
+  </div>
+  <div class="overlay" id="overlay">
+    <h1>火柴人<span>跑酷</span></h1>
+    <p>空格 / ↑ / 点击 跳跃（可二段跳）<br>↓ / 长按屏幕 下蹲躲避</p>
+    <button class="btn" id="startBtn">开 始 奔 跑</button>
+  </div>
+  <div class="tip">SPACE 跳跃 · ↓ 下蹲 · 吃金币加分</div>
+</div>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const overlay = document.getElementById('overlay');
+const startBtn = document.getElementById('startBtn');
+const scoreEl = document.getElementById('score');
+const bestEl = document.getElementById('best');
+
+const W = 900, H = 460;
+canvas.width = W; canvas.height = H;
+
+let best = +(localStorage.getItem('stickman_best') || 0);
+bestEl.textContent = best;
+
+/* ---------- 游戏状态 ---------- */
+const G = {
+  running: false,
+  over: false,
+  t: 0,            // 帧计时
+  score: 0,
+  speed: 6,
+  groundY: H - 78,
+  obs: [],
+  coins: [],
+  particles: [],
+  spawnTimer: 0,
+  coinTimer: 0,
+  shake: 0,
+};
+
+/* ---------- 火柴人 ---------- */
+const man = {
+  x: 170, y: 0,          // y = 脚底位置
+  vy: 0,
+  onGround: true,
+  jumps: 0,
+  ducking: false,
+  duckT: 0,
+  phase: 0,              // 跑步动画相位
+  dead: false,
+  deadT: 0,
+};
+
+const GRAVITY = 0.9;
+const JUMP_V = -16.5;
+const GROUND_OFFSET = G.groundY;
+
+function reset() {
+  G.running = true; G.over = false; G.t = 0; G.score = 0;
+  G.speed = 6; G.obs = []; G.coins = []; G.particles = [];
+  G.spawnTimer = 60; G.coinTimer = 100; G.shake = 0;
+  man.y = GROUND_OFFSET; man.vy = 0; man.onGround = true;
+  man.jumps = 0; man.ducking = false; man.phase = 0;
+  man.dead = false; man.deadT = 0;
+  overlay.classList.add('hidden');
+  scoreEl.textContent = '0';
+}
+
+/* ---------- 输入 ---------- */
+const keys = new Set();
+function jump() {
+  if (!G.running) return;
+  if (man.jumps < 2) {
+    man.vy = JUMP_V * (man.jumps === 0 ? 1 : 0.86);
+    man.onGround = false;
+    man.jumps++;
+    burst(man.x, man.y - 40, 6, '#6ee7b7');
+  }
+}
+function duck(on) {
+  man.ducking = on && man.onGround;
+}
+
+addEventListener('keydown', e => {
+  if (['Space','ArrowUp','KeyW'].includes(e.code)) { e.preventDefault(); jump(); }
+  if (['ArrowDown','KeyS'].includes(e.code)) { e.preventDefault(); duck(true); }
+  if (e.code === 'Enter' && (!G.running || G.over)) reset();
+});
+addEventListener('keyup', e => {
+  if (['ArrowDown','KeyS'].includes(e.code)) duck(false);
+});
+canvas.addEventListener('pointerdown', e => {
+  const r = canvas.getBoundingClientRect();
+  const py = (e.clientY - r.top) / r.height * H;
+  if (py > H * 0.62) duck(true); else jump();
+});
+canvas.addEventListener('pointerup', () => duck(false));
+canvas.addEventListener('pointercancel', () => duck(false));
+startBtn.addEventListener('click', reset);
+
+/* ---------- 粒子 ---------- */
+function burst(x, y, n, color) {
+  for (let i = 0; i < n; i++) {
+    G.particles.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 6,
+      vy: (Math.random() - 0.7) * 6,
+      life: 1, color: color || '#4ade80', size: 2 + Math.random() * 3,
+    });
+  }
+}
+
+/* ---------- 生成障碍 ---------- */
+function spawnObstacle() {
+  const kind = Math.random();
+  if (kind < 0.55) {
+    // 地面尖刺 / 箱子
+    const w = 26 + Math.random() * 26;
+    const h = 34 + Math.random() * 30;
+    G.obs.push({ type:'box', x: W + 40, y: GROUND_OFFSET - h, w, h });
+  } else if (kind < 0.8) {
+    // 空中悬吊障碍（需要下蹲或跳过？低空摆锤 -> 需下蹲）
+    G.obs.push({ type:'pendulum', x: W + 40, baseY: GROUND_OFFSET - 110, r: 22, ang: Math.random()*Math.PI });
+  } else {
+    // 飞行乌鸦（跳过或下蹲躲）
+    G.obs.push({ type:'bird', x: W + 40, y: GROUND_OFFSET - 95 - Math.random()*70, w: 34, h: 22, flap: Math.random()*6 });
+  }
+}
+
+function spawnCoins() {
+  const n = 2 + Math.floor(Math.random() * 3);
+  const baseY = GROUND_OFFSET - (50 + Math.random() * 90);
+  for (let i = 0; i < n; i++) {
+    G.coins.push({ x: W + 60 + i * 36, y: baseY - Math.sin(i / n * Math.PI) * 34, r: 9, got: false, spin: i });
+  }
+}
+
+/* ---------- 更新 ---------- */
+function update() {
+  G.t++;
+  if (G.shake > 0) G.shake *= 0.85;
+
+  if (G.over) { man.deadT++; updateParticles(); return; }
+
+  // 难度递增
+  G.speed = 6 + Math.min(9, G.score / 260);
+  G.score += 0.35 * (G.speed / 6);
+  scoreEl.textContent = Math.floor(G.score);
+
+  // 火柴人物理
+  man.vy += GRAVITY;
+  man.y += man.vy;
+  if (man.y >= GROUND_OFFSET) {
+    man.y = GROUND_OFFSET; man.vy = 0;
+    if (!man.onGround) burst(man.x, man.y, 5, '#64748b');
+    man.onGround = true; man.jumps = 0;
+  } else {
+    man.onGround = false;
+  }
+  man.phase += man.onGround ? G.speed * 0.13 : 0.06;
+
+  // 跑步 / 跳跃残影粒子
+  if (man.onGround && G.t % 5 === 0) {
+    G.particles.push({ x: man.x - 8, y: man.y - 2, vx: -2 - Math.random()*2, vy: -Math.random()*1.5, life: 1, color:'#334155', size: 2 });
+  }
+
+  // 生成
+  G.spawnTimer--;
+  if (G.spawnTimer <= 0) {
+    spawnObstacle();
+    G.spawnTimer = Math.max(38, 90 - G.score / 22) + Math.random() * 40;
+  }
+  G.coinTimer--;
+  if (G.coinTimer <= 0) {
+    spawnCoins();
+    G.coinTimer = 160 + Math.random() * 120;
+  }
+
+  // 障碍移动 & 碰撞
+  const hb = hitbox();
+  for (const o of G.obs) {
+    o.x -= G.speed;
+    if (o.type === 'pendulum') o.ang += 0.045;
+  }
+  for (const o of G.obs) {
+    if (o.dead) continue;
+    let box;
+    if (o.type === 'box') box = o;
+    else if (o.type === 'bird') box = { x: o.x - o.w/2, y: o.y - o.h/2, w: o.w, h: o.h };
+    else {
+      const px = o.x + Math.sin(o.ang) * 60;
+      const py = o.baseY + Math.cos(o.ang) * 60;
+      box = { x: px - o.r, y: py - o.r, w: o.r*2, h: o.r*2 };
+    }
+    if (rectHit(hb, box)) { die(); return; }
+  }
+  G.obs = G.obs.filter(o => o.x > -140);
+
+  // 金币
+  for (const c of G.coins) {
+    c.x -= G.speed;
+    c.spin += 0.12;
+    if (!c.got && dist(c.x, c.y, man.x, man.y - bodyH() * 0.5) < 30 + c.r) {
+      c.got = true;
+      G.score += 10;
+      burst(c.x, c.y, 8, '#fbbf24');
+    }
+  }
+  G.coins = G.coins.filter(c => !c.got && c.x > -40);
+
+  updateParticles();
+}
+
+function bodyH() { return man.ducking ? 46 : 88; }
+
+function hitbox() {
+  const h = bodyH();
+  const w = man.ducking ? 62 : 26;
+  return { x: man.x - w/2, y: man.y - h, w, h };
+}
+
+function rectHit(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+function dist(x1,y1,x2,y2){ return Math.hypot(x1-x2, y1-y2); }
+
+function updateParticles() {
+  for (const p of G.particles) {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= 0.025;
+  }
+  G.particles = G.particles.filter(p => p.life > 0);
+}
+
+function die() {
+  G.over = true;
+  G.running = false;
+  man.dead = true;
+  man.vy = -9;
+  G.shake = 14;
+  burst(man.x, man.y - 40, 20, '#f87171');
+  const s = Math.floor(G.score);
+  if (s > best) { best = s; localStorage.setItem('stickman_best', best); bestEl.textContent = best; }
+  setTimeout(() => {
+    overlay.innerHTML = `
+      <h1 style="letter-spacing:4px">游戏<span>结束</span></h1>
+      <div class="score-final">${s}</div>
+      <p>最高分 ${best} · 空格 / 点击 再来一局</p>
+      <button class="btn" id="againBtn">再 来 一 局</button>`;
+    overlay.classList.remove('hidden');
+    document.getElementById('againBtn').onclick = () => { location.reload(); };
+    // 保留单一 overlay 内容，简单起见刷新页面重置
+  }, 520);
+}
+
+/* ---------- 绘制 ---------- */
+function drawBackground() {
+  // 天空渐变
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#0d1117');
+  g.addColorStop(0.55, '#131c2b');
+  g.addColorStop(1, '#1a2434');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // 月亮
+  ctx.save();
+  ctx.globalAlpha = 0.9;
+  ctx.fillStyle = '#e2e8f0';
+  ctx.beginPath(); ctx.arc(W - 130, 90, 34, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#131c2b';
+  ctx.beginPath(); ctx.arc(W - 116, 80, 30, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  // 星星
+  ctx.fillStyle = 'rgba(226,232,240,.5)';
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 197 + G.t * 0.15) % W;
+    const y = (i * 89) % (H * 0.55);
+    ctx.fillRect(x, y, 1.6, 1.6);
+  }
+
+  // 远山
+  ctx.fillStyle = '#16202e';
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  const off = (G.t * 0.6) % 400;
+  for (let x = -400 - off; x < W + 400; x += 200) {
+    ctx.lineTo(x + 100, G.groundY - 150);
+    ctx.lineTo(x + 200, G.groundY - 10);
+    ctx.lineTo(x + 200, H);
+  }
+  ctx.fill();
+
+  // 近景建筑剪影
+  const off2 = (G.t * 1.6) % 120;
+  ctx.fillStyle = '#101924';
+  for (let x = -120 - off2; x < W + 120; x += 120) {
+    const bh = 60 + ((x * 7) % 90 + 90) % 90;
+    ctx.fillRect(x, G.groundY - bh, 92, bh);
+    ctx.fillStyle = 'rgba(250,204,21,.16)';
+    for (let wy = G.groundY - bh + 12; wy < G.groundY - 12; wy += 20) {
+      for (let wx = x + 10; wx < x + 80; wx += 22) ctx.fillRect(wx, wy, 8, 9);
+    }
+    ctx.fillStyle = '#101924';
+  }
+
+  // 地面
+  ctx.fillStyle = '#0b1220';
+  ctx.fillRect(0, G.groundY, W, H - G.groundY);
+  ctx.strokeStyle = '#4ade80';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, G.groundY); ctx.lineTo(W, G.groundY); ctx.stroke();
+  // 地面速度线
+  ctx.strokeStyle = 'rgba(74,222,128,.14)';
+  ctx.lineWidth = 1;
+  const so = (G.t * G.speed) % 60;
+  for (let x = -so; x < W; x += 60) {
+    ctx.beginPath(); ctx.moveTo(x, G.groundY + 16); ctx.lineTo(x + 26, G.groundY + 16); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + 26, G.groundY + 34); ctx.lineTo(x + 40, G.groundY + 34); ctx.stroke();
+  }
+}
+
+function drawStickman() {
+  const duck = man.ducking && man.onGround;
+  const cx = man.x, baseY = man.y;
+  const hipY = baseY - (duck ? 24 : 42);
+  const shoulderY = baseY - (duck ? 40 : 70);
+  const headY = baseY - (duck ? 50 : 84);
+  const headR = 11;
+
+  ctx.save();
+  ctx.translate(cx, 0);
+  if (man.dead) ctx.rotate(Math.min(man.deadT * 0.06, 1.4));
+  ctx.translate(-cx, 0);
+
+  ctx.strokeStyle = '#e6edf3';
+  ctx.fillStyle = '#e6edf3';
+  ctx.lineWidth = 5.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // 头
+  ctx.beginPath(); ctx.arc(cx, headY, headR, 0, Math.PI*2);
+  ctx.fillStyle = '#111827'; ctx.fill();
+  ctx.strokeStyle = '#e6edf3'; ctx.stroke();
+  // 眼睛（随速度发光）
+  ctx.fillStyle = G.over ? '#f87171' : '#4ade80';
+  ctx.beginPath(); ctx.arc(cx + 4, headY - 2, 2.2, 0, Math.PI*2); ctx.fill();
+
+  ctx.strokeStyle = '#e6edf3';
+
+  // 身体
+  ctx.beginPath();
+  ctx.moveTo(cx, headY + headR * 0.8);
+  ctx.lineTo(cx, hipY);
+  ctx.stroke();
+
+  const p = man.phase;
+  if (duck) {
+    // 下蹲姿势
+    ctx.beginPath(); ctx.moveTo(cx, hipY); ctx.lineTo(cx - 22, baseY - 6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, hipY); ctx.lineTo(cx + 20, baseY - 10); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, shoulderY + 4); ctx.lineTo(cx + 20, shoulderY + 22); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, shoulderY + 4); ctx.lineTo(cx - 18, shoulderY + 20); ctx.stroke();
+  } else if (!man.onGround) {
+    // 空中姿势
+    ctx.beginPath(); ctx.moveTo(cx, hipY); ctx.lineTo(cx - 20, hipY + 26); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, hipY); ctx.lineTo(cx + 16, hipY + 30); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, shoulderY); ctx.lineTo(cx - 22, shoulderY - 22); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, shoulderY); ctx.lineTo(cx + 24, shoulderY - 14); ctx.stroke();
+  } else {
+    // 跑步循环
+    const swing = Math.sin(p) * 24;
+    const swing2 = Math.sin(p + Math.PI) * 24;
+    ctx.beginPath(); ctx.moveTo(cx, hipY); ctx.lineTo(cx + swing, baseY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, hipY); ctx.lineTo(cx + swing2, baseY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, shoulderY); ctx.lineTo(cx - swing2 * 0.8, shoulderY + 26); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, shoulderY); ctx.lineTo(cx - swing * 0.8, shoulderY + 26); ctx.stroke();
+  }
+  ctx.restore();
+
+  // 地面影子
+  ctx.save();
+  ctx.globalAlpha = 0.28;
+  ctx.fillStyle = '#000';
+  const sc = Math.max(0.35, 1 - (GROUND_OFFSET - man.y) / 260);
+  ctx.beginPath(); ctx.ellipse(cx, GROUND_OFFSET + 4, 26 * sc, 7 * sc, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+function drawObstacles() {
+  for (const o of G.obs) {
+    if (o.type === 'box') {
+      ctx.fillStyle = '#ef4444';
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(o.x, o.y + o.h);
+      for (let i = 0; i < 4; i++) {
+        const w = o.w / 4;
+        ctx.lineTo(o.x + i*w + w/2, o.y);
+        ctx.lineTo(o.x + (i+1)*w, o.y + o.h);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (o.type === 'bird') {
+      o.flap += 0.28;
+      const up = Math.sin(o.flap) * 8;
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(o.x - o.w/2, o.y);
+      ctx.quadraticCurveTo(o.x - 6, o.y - 12 - up, o.x, o.y);
+      ctx.quadraticCurveTo(o.x + 6, o.y - 12 - up, o.x + o.w/2, o.y);
+      ctx.stroke();
+    } else {
+      // 摆锤
+      const px = o.x + Math.sin(o.ang) * 60;
+      const py = o.baseY + Math.cos(o.ang) * 60;
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(o.x, o.baseY - 60); ctx.lineTo(px, py); ctx.stroke();
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.arc(px, py, o.r, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#0b1220';
+      ctx.beginPath(); ctx.arc(px - 6, py - 4, 3, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px + 6, py - 4, 3, 0, Math.PI*2); ctx.fill();
+    }
+  }
+}
+
+function drawCoins() {
+  for (const c of G.coins) {
+    const sx = Math.abs(Math.cos(c.spin));
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    ctx.scale(Math.max(0.2, sx), 1);
+    ctx.fillStyle = '#fbbf24';
+    ctx.strokeStyle = '#b45309';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, c.r, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('¥', 0, 1);
+    ctx.restore();
+  }
+}
+
+function drawParticles() {
+  for (const p of G.particles) {
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x - p.size/2, p.y - p.size/2, p.size, p.size);
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ---------- 主循环 ---------- */
+function loop() {
+  if (G.running || G.over) update();
+
+  ctx.save();
+  if (G.shake > 0.5) {
+    ctx.translate((Math.random()-0.5)*G.shake, (Math.random()-0.5)*G.shake);
+  }
+  drawBackground();
+  drawCoins();
+  drawObstacles();
+  drawStickman();
+  drawParticles();
+  ctx.restore();
+
+  if (G.over) {
+    ctx.fillStyle = 'rgba(248,113,113,.06)';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  requestAnimationFrame(loop);
+}
+
+// 静态首屏展示跑步姿态
+man.y = GROUND_OFFSET;
+man.onGround = true;
+setInterval(() => { if (!G.running) man.phase += 0.16; }, 40);
+loop();
+</script>
+</body>
+</html>
